@@ -162,14 +162,14 @@ func (m *messageResolverInner[T]) ResolvePartition(ctx context.Context, key stri
 func NewPartititonManagerCachedResolver(topic string, provider manager.PartitionProvider) *PartitionManagerCachedResolver {
 	return &PartitionManagerCachedResolver{
 		topic:      topic,
-		localStore: syncmap.NewSyncMap[string, int32](0),
+		localStore: syncmap.New[string, int32](0),
 		provider:   provider,
 	}
 }
 
 type PartitionManagerCachedResolver struct {
 	topic      string
-	localStore syncmap.SyncMap[string, int32]
+	localStore syncmap.Map[string, int32]
 	provider   manager.PartitionProvider
 }
 

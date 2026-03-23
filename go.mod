@@ -3,15 +3,18 @@ module github.com/fedorwk/keyrouter
 go 1.26.1
 
 require (
-	github.com/fedorwk/go-util/buffer v0.0.0-20260322163352-379f9ba1e982
 	github.com/fedorwk/go-util/errns v0.0.0-20260316113848-14c1c4297fb0
-	github.com/fedorwk/go-util/syncmap v0.0.0-20260322163352-379f9ba1e982
 	github.com/samber/mo v1.16.0
 	github.com/stretchr/testify v1.11.1
 	github.com/testcontainers/testcontainers-go/modules/kafka v0.41.0
 	github.com/twmb/franz-go v1.20.7
 	github.com/twmb/franz-go/pkg/kadm v1.17.2
 	github.com/twmb/franz-go/plugin/kslog v1.0.0
+)
+
+require (
+	github.com/fedorwk/go-util/buffer v0.0.0-20260323210719-501c6c5cc8bc
+	github.com/fedorwk/go-util/syncmap v0.0.0-20260323210719-501c6c5cc8bc
 )
 
 require (

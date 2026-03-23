@@ -29,7 +29,7 @@ type ConsumerClientConfig struct {
 type ConsumerClient struct {
 	kc                *kgo.Client
 	logger            *slog.Logger
-	routes            syncmap.SyncMap[route, recordHandler]
+	routes            syncmap.Map[route, recordHandler]
 	partitionResolver manager.PartitionProvider
 	stop              chan struct{}
 
@@ -54,7 +54,7 @@ func NewConsumerClient(config *ConsumerClientConfig) (*ConsumerClient, error) {
 	return &ConsumerClient{
 		kc:                kc,
 		logger:            config.Logger.OrElse(slog.Default()),
-		routes:            syncmap.NewSyncMap[route, recordHandler](config.ExpectedConsumeTopicsCount.OrEmpty()),
+		routes:            syncmap.New[route, recordHandler](config.ExpectedConsumeTopicsCount.OrEmpty()),
 		partitionResolver: config.PartitionResolver,
 		stop:              nil,
 
@@ -88,7 +88,7 @@ func NewTopicKeyConsumer[T any](
 		topic:     topic,
 		partition: partition,
 		dec:       dec,
-		buf:       buffer.NewBuffer[*kgo.Record](20), // todo: buffer configuration
+		buf:       buffer.New[*kgo.Record](20), // todo: buffer configuration
 
 		done: make(chan struct{}),
 		err:  nil,
